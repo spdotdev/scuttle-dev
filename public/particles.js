@@ -124,11 +124,15 @@
   cards.forEach(function (card) {
     var name = card.getAttribute('data-shape');
     card.addEventListener('mouseenter', function () { morph(name); });
+    // Touch and pen: a tap morphs like a hover (iOS may fire no emulated mouseenter on a plain div). Passive, so scrolling is untouched.
+    card.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' || e.pointerType === 'pen') morph(name); }, { passive: true });
   });
   // Leaving the four cards flows the dots back into the logo.
   var cardBox = cards.length ? cards[0].parentNode : null;
   if (cardBox) {
     cardBox.addEventListener('mouseleave', function () { morph('logo'); });
+    // A tap anywhere outside the cards flows the dots back into the logo (the touch twin of mouseleave); a tap on another card just switches.
+    document.addEventListener('pointerdown', function (e) { if ((e.pointerType === 'touch' || e.pointerType === 'pen') && !cardBox.contains(e.target)) morph('logo'); }, { passive: true });
   }
   logoImg.onload = function () { layout(); };
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(layout, 150); });

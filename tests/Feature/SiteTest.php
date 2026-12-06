@@ -731,10 +731,14 @@ class SiteTest extends TestCase
         foreach (['http://scuttle.dev/', 'http://scuttle.dev/nl'] as $url) {
             $html = (string) $this->get($url)->assertOk()->getContent();
             $this->assertSame(1, preg_match('#<section class="s tight" id="how">(.*?)</section>#s', $html, $how), $url.' has the How I work block');
+            $this->assertSame(4, substr_count($how[1], 'class="pt-card"'), $url.': the block holds four cards');
             $this->assertStringNotContainsString('tabindex', $how[1], $url.': informational cards carry no tabindex');
         }
         $js = (string) file_get_contents(dirname(__DIR__, 2).'/public/particles.js');
         $this->assertStringNotContainsString("'focus'", $js, 'cards cannot take focus, so no focus handler');
+        $this->assertStringNotContainsString("'focusin'", $js, 'no focusin listener either');
+        $this->assertStringContainsString("addEventListener('pointerdown'", $js, 'touch taps start the morph');
+        $this->assertStringContainsString("e.pointerType === 'touch'", $js);
     }
 
     public function test_the_new_sections_render_and_the_menu_lists_them(): void
