@@ -1,6 +1,6 @@
 name: Live links
 
-# Weekly crawl of the live site (the ui job runs only on the 1st only, since 2026-12-06: it alone bills about 20 minutes) (and, in the second job, the page checks of scripts/): every sitemap address answers 200 and names itself as canonical, every hreflang pair
+# Weekly crawl of the live site (the ui job runs only on the 1st of the month, since 2026-12-06: it alone bills about 20 minutes) (and, in the second job, the page checks of scripts/): every sitemap address answers 200 and names itself as canonical, every hreflang pair
 # is reciprocal, every internal link resolves. The same checks run on the built app in the test suite on every push;
 # this one catches what only the server can break (a deploy, a proxy rule, a missing asset).
 on:
