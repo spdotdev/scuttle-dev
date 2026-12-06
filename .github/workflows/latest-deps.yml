@@ -5,11 +5,11 @@ name: Latest dependencies (early warning)
 # nothing: the normal CI and deploys keep using the committed lock. If a new
 # release (for example a stricter phpstan) would break this repo, this run fails
 # and GitHub emails about the failed scheduled run, before Dependabot proposes
-# that version. The 1st and 15th at 04:00 UTC (was every Monday).
+# that version. The 1st of the month at 04:00 UTC (was every Monday, then the 1st and 15th; 2026-12-06).
 
 on:
   schedule:
-    - cron: "0 4 1,15 * *"
+    - cron: "0 4 1 * *"
   workflow_dispatch:
 
 permissions:
