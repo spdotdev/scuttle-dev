@@ -726,6 +726,17 @@ class SiteTest extends TestCase
         $this->assertStringContainsString("morph('logo')", $js);
     }
 
+    public function test_how_i_work_cards_are_not_tab_stops_because_they_have_no_action(): void
+    {
+        foreach (['http://scuttle.dev/', 'http://scuttle.dev/nl'] as $url) {
+            $html = (string) $this->get($url)->assertOk()->getContent();
+            $this->assertSame(1, preg_match('#<section class="s tight" id="how">(.*?)</section>#s', $html, $how), $url.' has the How I work block');
+            $this->assertStringNotContainsString('tabindex', $how[1], $url.': informational cards carry no tabindex');
+        }
+        $js = (string) file_get_contents(dirname(__DIR__, 2).'/public/particles.js');
+        $this->assertStringNotContainsString("'focus'", $js, 'cards cannot take focus, so no focus handler');
+    }
+
     public function test_the_new_sections_render_and_the_menu_lists_them(): void
     {
         $home = (string) $this->get('http://scuttle.dev/')->assertOk()->getContent();
