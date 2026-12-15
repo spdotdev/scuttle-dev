@@ -636,7 +636,7 @@ final class Catalog
                 'short' => 'A monthly hours block: patches, monitoring, small changes, a report.',
                 'lead' => 'For a system you want kept running by the person who knows it. A monthly block of hours for security patches, monitoring, backups, small changes and the questions in between, with a short report every month.',
                 'price' => 'From EUR 720 a month excl. VAT (8 hours)',
-                'price_note' => 'Four sizes at EUR 90 an hour: 8 hours EUR 720, Plus 12 hours EUR 1,440, Pro 16 hours EUR 1,440, Max 24 hours EUR 2,160 a month. Unused hours are reported, not hidden.',
+                'price_note' => 'Four sizes at EUR 90 an hour: 8 hours EUR 720, Plus 12 hours EUR 1,080, Pro 16 hours EUR 1,440, Max 24 hours EUR 2,160 a month. Unused hours are reported, not hidden.',
                 'features' => [
                     ['Patching', 'Operating system, PHP, framework and dependencies kept in support.'],
                     ['Monitoring', 'Uptime, certificates, disk, queues and failed jobs watched, with a response target.'],
@@ -658,7 +658,7 @@ final class Catalog
                     'lead' => 'Voor een systeem dat je wilt laten draaien door de persoon die het kent. Een maandelijks blok uren voor beveiligingspatches, monitoring, back-ups, kleine wijzigingen en de vragen ertussendoor, met elke maand een kort rapport.',
                     'short' => 'Een maandelijks urenblok: patches, monitoring, kleine wijzigingen, een rapport.',
                     'price' => 'Vanaf EUR 720 per maand excl. btw (8 uur)',
-                    'price_note' => 'Vier maten à EUR 90 per uur: 8 uur EUR 720, Plus 12 uur EUR 1.440, Pro 16 uur EUR 1.440, Max 24 uur EUR 2.160 per maand. Ongebruikte uren worden gerapporteerd, niet verstopt.',
+                    'price_note' => 'Vier maten à EUR 90 per uur: 8 uur EUR 720, Plus 12 uur EUR 1.080, Pro 16 uur EUR 1.440, Max 24 uur EUR 2.160 per maand. Ongebruikte uren worden gerapporteerd, niet verstopt.',
                     'features' => [
                         ['Patchen', 'Besturingssysteem, PHP, framework en dependencies onder support gehouden.'],
                         ['Monitoring', 'Uptime, certificaten, schijf, queues en mislukte jobs bewaakt, met een reactiedoel.'],
