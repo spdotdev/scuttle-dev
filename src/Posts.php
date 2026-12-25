@@ -196,6 +196,12 @@ final class Posts
         ];
     }
 
+    /** A body line of an article: linkify() plus `code` and **bold**, which articles from sd-cms use. */
+    public static function html(string $line): string
+    {
+        return (string) preg_replace(['~`([^`<]+)`~', '~\*\*([^*`]+)\*\*~'], ['<code>$1</code>', '<strong>$1</strong>'], self::linkify($line));
+    }
+
     /**
      * One line of an article as safe HTML: the text is escaped first, then an address the sentence already names
      * (/services/<known service>, /health-plan, /pricing, /contact, /case-studies/<known case>) and the words

@@ -88,6 +88,7 @@ class RobustnessTest extends TestCase
         $this->assertSame('/services/nope and /health-planup', Posts::linkify('/services/nope and /health-planup'));
         $this->assertSame('&lt;script&gt;alert(1)&lt;/script&gt; /pricing/x', Posts::linkify('<script>alert(1)</script> /pricing/x'));
         $this->assertSame('x&quot;onmouseover=&quot;y', Posts::linkify('x"onmouseover="y'));
+        $this->assertSame('<strong>Bold.</strong> <code>a &lt; b</code> <a href="https://scuttle.dev/pricing">/pricing</a> **open', Posts::html('**Bold.** `a < b` /pricing **open'));
         $this->assertStringContainsString('<a href="https://scuttle.dev/projects/inventory">inventory product</a>', Posts::linkify('my own inventory product, and my inventory product'));
         $this->assertSame(1, substr_count(Posts::linkify('inventory product and inventory product'), '<a '));
         $html = (string) $this->get('http://scuttle.dev/news/an-mcp-server-in-front-of-your-api')->assertOk()->getContent();
