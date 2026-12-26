@@ -22,3 +22,5 @@
 200	/scuttle.vcf	BEGIN:VCARD
 404	/this-page-does-not-exist-smoke	That page does not exist
 200	https://plan.scuttle.dev/book/stas	Book a call with Stas Plotnikov
+200	/laravel-developer	Freelance Laravel developer
+200	/nl/existing-application	Je developer is weg

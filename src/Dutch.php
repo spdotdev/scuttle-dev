@@ -66,7 +66,7 @@ final class Dutch
     ];
 
     /** @var list<string> */
-    private const FIXED = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies', '/news'];
+    private const FIXED = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/laravel-developer', '/existing-application', '/services', '/contact', '/company', '/privacy', '/case-studies', '/news'];
 
     public static function paired(string $path): bool
     {
@@ -129,6 +129,10 @@ final class Dutch
             '/case-studies' => ['Casestudy\'s: werk zoals het ging', 'Casestudy\'s: een migratie terwijl het platform in gebruik bleef, een API voor AI-assistenten, een klein wake-wordmodel en een bedrijf op agents.'],
         ];
         $fixed['/404'] = ['Pagina niet gevonden', 'Deze pagina bestaat niet op scuttle.dev. De diensten, de prijzen en het contactformulier zijn één klik verderop.'];
+        $landing = Landing::all()[trim($p, '/')] ?? null;
+        if ($landing !== null) {
+            return [$landing['title'][1], $landing['description'][1]];
+        }
         if (isset($fixed[$p])) {
             return $fixed[$p];
         }

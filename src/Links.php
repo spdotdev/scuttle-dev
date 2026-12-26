@@ -42,6 +42,7 @@ class Links
                 ['path' => '/services/modernization', 'en' => 'When the report says the stack is out of support: Modernization, in steps', 'nl' => 'Als het rapport zegt dat de stack buiten support is: Modernization, in stappen'],
             ],
             'modernization' => [
+                ['path' => '/existing-application', 'en' => 'Did somebody else build it, and have they left? How I take over an application', 'nl' => 'Heeft iemand anders het gebouwd en is die weg? Zo neem ik een applicatie over'],
                 ['path' => '/health-plan', 'en' => 'Not sure where to start? A Health Plan fixes the order of the steps first', 'nl' => 'Weet je niet waar je moet beginnen? Een Health Plan legt eerst de volgorde van de stappen vast'],
                 ['path' => '/health-plan/sample', 'en' => 'See what the written report looks like', 'nl' => 'Bekijk hoe het schriftelijke rapport eruitziet'],
                 ['path' => '/news/php-security-release-october-2026', 'en' => 'Why PHP versions matter: the security release of 21 October', 'nl' => 'Waarom PHP-versies ertoe doen: de beveiligingsrelease van 21 oktober'],

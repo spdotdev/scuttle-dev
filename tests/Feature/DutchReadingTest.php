@@ -35,7 +35,7 @@ class DutchReadingTest extends TestCase
 
     public function test_no_dutch_string_holds_a_calque_or_a_stale_product_name(): void
     {
-        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies', '/news', '/projects', '/projects/manual', '/projects/manual/docs'];
+        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies', '/news', '/projects', '/projects/manual', '/projects/manual/docs'];
         foreach (Catalog::all() as $p) {
             if (! isset($p['route'])) {
                 $paths[] = '/services/'.$p['slug'];
