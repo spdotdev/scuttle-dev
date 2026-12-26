@@ -9,6 +9,7 @@ use Spdotdev\ScuttleDev\Archive;
 use Spdotdev\ScuttleDev\Cases;
 use Spdotdev\ScuttleDev\Catalog;
 use Spdotdev\ScuttleDev\Dutch;
+use Spdotdev\ScuttleDev\Landing;
 use Spdotdev\ScuttleDev\Posts;
 use Spdotdev\ScuttleDev\Projects;
 
@@ -53,6 +54,14 @@ class SiteController
     {
         // @phpstan-ignore argument.type (the scuttle:: namespace is registered at runtime via loadViewsFrom, so it is not resolvable during package-only static analysis)
         return view('scuttle::nis2');
+    }
+
+    public function landing(Request $request): View
+    {
+        $slug = basename($request->path());
+
+        // @phpstan-ignore argument.type (the scuttle:: namespace is registered at runtime via loadViewsFrom, so it is not resolvable during package-only static analysis)
+        return view('scuttle::landing', ['slug' => $slug, 'p' => Landing::all()[$slug], 'nl' => Landing::dutch($slug)]);
     }
 
     public function product(string $slug): View

@@ -44,6 +44,8 @@ Route::domain(config('scuttle-dev.domain'))
             Route::redirect('/health-check/sample', '/health-plan/sample', 301);
             Route::redirect('/services/maintenance-retainer', '/services/maintenance-plan', 301);
             Route::get('/php-check', [SiteController::class, 'phpCheck'])->name('scuttle.php-check');
+            Route::get('/laravel-developer', [SiteController::class, 'landing'])->name('scuttle.laravel-developer');
+            Route::get('/existing-application', [SiteController::class, 'landing'])->name('scuttle.existing-application');
             Route::get('/nis2', [SiteController::class, 'nis2'])->name('scuttle.nis2');
             Route::redirect('/legacy-health-check', '/health-plan', 301);
             Route::get('/services/{slug}', [SiteController::class, 'product'])
@@ -74,6 +76,8 @@ Route::domain(config('scuttle-dev.domain'))
                 Route::redirect('/health-check/sample', '/nl/health-plan/sample', 301);
                 Route::redirect('/services/maintenance-retainer', '/nl/services/maintenance-plan', 301);
                 Route::get('/php-check', [SiteController::class, 'phpCheck']);
+                Route::get('/laravel-developer', [SiteController::class, 'landing']);
+                Route::get('/existing-application', [SiteController::class, 'landing']);
                 Route::get('/nis2', [SiteController::class, 'nis2']);
                 Route::get('/services', [SiteController::class, 'work']);
                 Route::get('/services/{slug}', [SiteController::class, 'product'])->where('slug', '[a-z0-9-]+');

@@ -5,6 +5,7 @@ require __DIR__.'/../vendor/autoload.php';
 
 use Spdotdev\ScuttleDev\Cases;
 use Spdotdev\ScuttleDev\Catalog;
+use Spdotdev\ScuttleDev\Landing;
 use Spdotdev\ScuttleDev\Posts;
 use Spdotdev\ScuttleDev\Projects;
 
@@ -20,6 +21,9 @@ $cards['contact'] = ['kicker' => 'Contact', 'title' => 'Tell me what you are run
 $cards['case-studies'] = ['kicker' => 'Case studies', 'title' => 'Work, told the way it went', 'line' => 'One anonymized client project and three own products.', 'foot' => 'scuttle.dev'];
 $cards['php-check'] = ['kicker' => 'PHP version check', 'title' => 'Which PHP version are you running?', 'line' => 'A ten-minute check with the dates from php.net, and what a Health Plan does with the answer.', 'foot' => 'Health Plan: EUR 1,440 fixed'];
 $cards['health-plan-sample'] = ['kicker' => 'Sample report', 'title' => 'What a Health Plan report looks like', 'line' => 'The structure of the written report, with an invented example system.', 'foot' => 'Two days, read-only'];
+foreach (Landing::all() as $slug => $l) {
+    $cards[$slug] = ['kicker' => $l['crumb'][0], 'title' => $l['title'][0], 'line' => $l['h'][0], 'foot' => 'EUR 90 per hour excl. VAT'];
+}
 $cards['nis2'] = ['kicker' => 'NIS2 and CRA', 'title' => 'What applies to a Dutch company', 'line' => 'The Cyberbeveiligingswet since 15 August 2026, the CRA reporting duty since 11 September 2026.', 'foot' => 'Compliance Alignment'];
 foreach (Cases::all() as $slug => $c) {
     $cards['case-studies-'.$slug] = ['kicker' => 'Case study', 'title' => $c['title'], 'line' => $c['kicker'], 'foot' => 'scuttle.dev'];

@@ -2,6 +2,8 @@
 
 namespace Spdotdev\ScuttleDev;
 
+use Illuminate\Support\Carbon;
+
 /**
  * Facts that change with the outside world, in one place so a bump is one edit.
  *
@@ -30,4 +32,31 @@ final class Facts
     public const PHP_HERO_FIX = '15 security bugs fixed';
 
     public const PHP_HERO_FIX_NL = '15 beveiligingslekken verholpen';
+
+    /**
+     * php.net/supported-versions.php, read on 26 December 2026: release, active support until, security fixes until.
+     * A series leaves the pages by itself on the day after its last security date (supported()).
+     *
+     * @var array<string, array{0:string,1:string,2:string}>
+     */
+    public const PHP_SUPPORT = [
+        '8.2' => ['2022-12-08', '2024-12-31', '2026-12-31'],
+        '8.3' => ['2023-11-23', '2025-12-31', '2027-12-31'],
+        '8.4' => ['2024-11-21', '2026-12-31', '2028-12-31'],
+        '8.5' => ['2025-11-20', '2027-12-31', '2029-12-31'],
+        '8.6' => ['2026-11-19', '2028-12-31', '2030-12-31'],
+    ];
+
+    /** @return array<string, array{0:string,1:string,2:string}> the series that still get security fixes today */
+    public static function supported(): array
+    {
+        $today = now('Europe/Amsterdam')->toDateString();
+
+        return array_filter(self::PHP_SUPPORT, fn (array $d): bool => $d[2] >= $today);
+    }
+
+    public static function day(string $date, string $lang = 'en', bool $long = false): string
+    {
+        return str_replace('.', '', Carbon::parse($date)->settings(['locale' => $lang])->translatedFormat($long ? 'j F Y' : 'j M Y'));
+    }
 }

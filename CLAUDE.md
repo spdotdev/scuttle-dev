@@ -75,3 +75,7 @@ Production always runs the latest `main` of this project. When the user asks for
 - Every image decodes async and loads lazily except the QR thumbnail on the contact page (`ImageLoadingTest`); the LCP element of every page is a heading or paragraph.
 - Articles carry `article:published_time`, `article:modified_time` and `article:author` (`ArticleMetaTest`). `scripts/smoke-urls.txt` may hold an `https://` address (the booking page).
 - `DutchReadingTest` keeps known calques and stale product names out of the Dutch strings.
+
+## Search pages (2026-12-26)
+- `/laravel-developer` and `/existing-application` (and their `/nl` twins) are the pages for what a buyer types into a search engine. Text in `src/Landing.php` ([English, Dutch] per sentence, facts from the rest of the site only), one view `landing.blade.php`. A third page is one entry there plus its two routes, `Dutch::FIXED` and the sitemap.
+- `/php-check` reads its table and its three answers from `Facts::PHP_SUPPORT`; a PHP version leaves the page by itself the day after its last security date. A new PHP version is one line there.

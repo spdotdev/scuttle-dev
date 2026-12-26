@@ -32,7 +32,7 @@ class SiteTest extends TestCase
 
     public function test_search_snippets_fit_and_structured_data_is_valid(): void
     {
-        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/contact', '/services', '/case-studies', '/news', '/company', '/projects', '/privacy'];
+        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/contact', '/services', '/case-studies', '/news', '/company', '/projects', '/privacy'];
         foreach (Catalog::all() as $p) {
             $paths[] = parse_url(Catalog::url($p), PHP_URL_PATH);
         }
@@ -70,7 +70,7 @@ class SiteTest extends TestCase
 
     public function test_dutch_twins_are_real_pages_with_hreflang(): void
     {
-        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies'];
+        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies'];
         foreach (Catalog::all() as $p) {
             $paths[] = parse_url(Catalog::url($p), PHP_URL_PATH);
         }
@@ -143,7 +143,7 @@ class SiteTest extends TestCase
 
     public function test_every_internal_link_and_social_image_resolves(): void
     {
-        $pages = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies', '/news', '/projects', '/nl', '/nl/pricing', '/nl/services', '/nl/contact', '/nl/case-studies'];
+        $pages = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/services', '/contact', '/company', '/privacy', '/case-studies', '/news', '/projects', '/nl', '/nl/pricing', '/nl/services', '/nl/contact', '/nl/case-studies'];
         foreach (Catalog::all() as $p) {
             $pages[] = parse_url(Catalog::url($p), PHP_URL_PATH);
         }
@@ -233,7 +233,7 @@ class SiteTest extends TestCase
 
     public function test_content_pages_set_no_cookie_and_the_contact_form_keeps_its_session(): void
     {
-        foreach (['/', '/nl', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services/modernization', '/privacy', '/news', '/case-studies/api-meets-ai', '/robots.txt', '/sitemap.xml'] as $path) {
+        foreach (['/', '/nl', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/services/modernization', '/privacy', '/news', '/case-studies/api-meets-ai', '/robots.txt', '/sitemap.xml'] as $path) {
             $response = $this->get('http://scuttle.dev'.$path)->assertOk();
             $this->assertEmpty($response->headers->getCookies(), $path.' sets a cookie');
         }
@@ -291,12 +291,14 @@ class SiteTest extends TestCase
 
     public function test_landing_pages_carry_sourced_facts_and_say_what_is_illustrative(): void
     {
+        // php.net/supported-versions.php read on 2026-12-26 (Facts::PHP_SUPPORT).
+        $this->travelTo('2026-12-26 12:00:00');
         $php = (string) $this->get('http://scuttle.dev/php-check')->assertOk()->getContent();
-        // The four rows of php.net/supported-versions.php read on 2026-10-30; update the page and this test when php.net changes.
-        foreach (['8.2', '8 Dec 2022', '31 Dec 2026', '8.3', '31 Dec 2027', '8.4', '31 Dec 2028', '8.5', '31 Dec 2029'] as $cell) {
+        foreach (['8.2', '8 Dec 2022', '31 Dec 2026', '8.3', '31 Dec 2027', '8.4', '31 Dec 2028', '8.5', '31 Dec 2029', '8.6', '19 Nov 2026', '31 Dec 2030'] as $cell) {
             $this->assertMatchesRegularExpression('#<td[^>]*>'.preg_quote($cell, '#').'</td>#', $php, $cell);
         }
         $this->assertStringContainsString('>8 dec 2022</td>', (string) $this->get('http://scuttle.dev/nl/php-check')->getContent());
+        $this->travelBack();
         $this->assertStringContainsString('href="https://www.php.net/supported-versions.php"', $php);
         $this->assertStringContainsString('EUR 1,440', $php);
         $this->assertStringContainsString('composer audit', $php);
@@ -424,7 +426,7 @@ class SiteTest extends TestCase
 
     public function test_every_page_links_the_shared_stylesheet_script_and_logo(): void
     {
-        foreach (['/', '/privacy', '/pricing', '/contact', '/services', '/case-studies', '/news', '/company', '/projects', '/projects/manual/docs', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services/modernization', '/case-studies/phalcon-to-laravel'] as $path) {
+        foreach (['/', '/privacy', '/pricing', '/contact', '/services', '/case-studies', '/news', '/company', '/projects', '/projects/manual/docs', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/services/modernization', '/case-studies/phalcon-to-laravel'] as $path) {
             $this->get('http://scuttle.dev'.$path)
                 ->assertOk()
                 ->assertSee('vendor/scuttle/site.css', false)
@@ -534,7 +536,7 @@ class SiteTest extends TestCase
 
     public function test_the_site_points_at_no_client_and_leads_with_automation(): void
     {
-        foreach (['/', '/pricing', '/contact', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/services/ai-integration', '/services/modernization', '/case-studies/phalcon-to-laravel', '/case-studies/business-on-agents', '/services', '/company', '/news', '/projects'] as $path) {
+        foreach (['/', '/pricing', '/contact', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/services/ai-integration', '/services/modernization', '/case-studies/phalcon-to-laravel', '/case-studies/business-on-agents', '/services', '/company', '/news', '/projects'] as $path) {
             $html = (string) $this->get('http://scuttle.dev'.$path)->assertOk()->getContent();
             foreach (['hotel', 'hosintra', 'rental-platform', 'webshop-legacy', 'erp-bridge', 'Legacy Health Plan', 'Modernization in Steps', '<b>0</b>'] as $word) {
                 $this->assertStringNotContainsStringIgnoringCase($word, $html, $path.' must not contain '.$word);
@@ -840,7 +842,7 @@ class SiteTest extends TestCase
      */
     public function test_every_page_is_translatable(): void
     {
-        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/nis2', '/contact', '/services', '/case-studies', '/case-studies/phalcon-to-laravel', '/news', '/company', '/projects', '/projects/manual', '/privacy'];
+        $paths = ['/', '/pricing', '/health-plan', '/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/contact', '/services', '/case-studies', '/case-studies/phalcon-to-laravel', '/news', '/company', '/projects', '/projects/manual', '/privacy'];
         foreach (Catalog::all() as $p) {
             $paths[] = parse_url(Catalog::url($p), PHP_URL_PATH);
         }
@@ -1019,7 +1021,7 @@ class SiteTest extends TestCase
 
     public function test_dutch_twins_have_a_dutch_title_and_description(): void
     {
-        foreach (['/health-plan/sample', '/php-check', '/nis2', '/company', '/health-plan'] as $path) {
+        foreach (['/health-plan/sample', '/php-check', '/laravel-developer', '/existing-application', '/nis2', '/company', '/health-plan'] as $path) {
             $en = (string) $this->get('http://scuttle.dev'.$path)->getContent();
             $nl = (string) $this->get('http://scuttle.dev/nl'.$path)->getContent();
             preg_match('#<title>([^<]*)</title>#', $en, $te);
@@ -1059,7 +1061,7 @@ class SiteTest extends TestCase
             }
         }
         $this->assertStringContainsString('href="http://scuttle.dev/news/what-two-days-of-health-check-buy"', (string) $this->get('http://scuttle.dev/health-plan')->getContent());
-        foreach (['/nis2' => ['/health-plan', '/services/hardening', '/health-plan/sample'], '/health-plan/sample' => ['/php-check', '/services/hardening', '/pricing']] as $page => $targets) {
+        foreach (['/nis2' => ['/health-plan', '/services/hardening', '/health-plan/sample'], '/health-plan/sample' => ['/php-check', '/laravel-developer', '/existing-application', '/services/hardening', '/pricing']] as $page => $targets) {
             $html = (string) $this->get('http://scuttle.dev'.$page)->getContent();
             foreach ($targets as $t) {
                 $this->assertStringContainsString('href="http://scuttle.dev'.$t.'"', $html, $page.' links to '.$t);
