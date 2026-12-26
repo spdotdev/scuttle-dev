@@ -952,7 +952,7 @@ class SiteTest extends TestCase
         config(['scuttle-dev.require_real_mailer' => true, 'mail.default' => 'log']);
         $this->from('http://scuttle.dev/contact')->post('http://scuttle.dev/contact', $this->validForm())->assertSessionHas('contact_sent', 'stored');
         $html = (string) $this->withSession(['contact_sent' => 'stored'])->get('http://scuttle.dev/contact')->getContent();
-        $this->assertStringContainsString('Received and saved', $html);
+        $this->assertStringContainsString('Thank you, I have your message.', $html);
         $this->assertStringNotContainsString('data-i="ctp_sent"', $html);
     }
 
