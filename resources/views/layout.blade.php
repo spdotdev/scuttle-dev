@@ -43,17 +43,17 @@
   <meta property="og:url" content="{{ $canon }}" />
   <meta property="og:title" content="{{ $seoTitle }}" />
   <meta property="og:description" content="{{ $seoDesc }}" />
-  <meta property="og:image" content="{{ \Spdotdev\ScuttleDev\Dutch::ogImage($enPath) }}" />
+  <meta property="og:image" content="{!! trim($__env->yieldContent('ogimage')) ?: e(\Spdotdev\ScuttleDev\Dutch::ogImage($enPath)) !!}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Scuttle Development: automation, AI and security for business software" />
+  <meta property="og:image:alt" content="@yield('ogimagealt', 'Scuttle Development: automation, AI and security for business software')" />
   <meta property="og:site_name" content="Scuttle Development" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:locale:alternate" content="nl_NL" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ $seoTitle }}" />
   <meta name="twitter:description" content="{{ $seoDesc }}" />
-  <meta name="twitter:image" content="{{ \Spdotdev\ScuttleDev\Dutch::ogImage($enPath) }}" />
+  <meta name="twitter:image" content="{!! trim($__env->yieldContent('ogimage')) ?: e(\Spdotdev\ScuttleDev\Dutch::ogImage($enPath)) !!}" />
   @php
     // BreadcrumbList for every inner page: Home, the section it lives in, the page.
     $path = trim(parse_url($canon, PHP_URL_PATH) ?: '', '/');

@@ -35,6 +35,9 @@
       @if(! count($posts))<p class="arch-empty" data-i="bl_none">Nothing on this page.</p>@endif
       @foreach($posts as $post)
       <a class="post-card rv" href="{{ route('scuttle.news.post', ['slug' => $post['slug']]) }}">
+        @isset($post['picture'])
+        <img class="post-pic" src="{{ $post['picture']['still'] }}" alt="" width="1200" height="630" loading="lazy" decoding="async" />
+        @endisset
         <div class="meta"><time datetime="{{ $post['date'] }}">{{ \Carbon\Carbon::parse($post['date'])->format('j M Y') }}</time><span>{{ implode(' · ', $post['tags']) }}</span></div>
         <h2 data-i="bl_t_{{ str_replace('-', '_', $post['slug']) }}">{{ $post['title'] }}</h2>
         <p data-i="bl_s_{{ str_replace('-', '_', $post['slug']) }}">{{ $post['summary'] }}</p>

@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Schema;
  * is a heading, a line starting with "- " is a list item.
  *
  * @phpstan-type CmsRow object{slug:string, title:string, summary:string, body:string, published_at:mixed, title_nl:?string, summary_nl:?string, sells:?string, tags:mixed}
- * @phpstan-type Post array{slug:string, title:string, date:string, summary:string, tags:list<string>, body:list<string>, sells:string, products:list<string>, nl:array{title:string, summary:string}}
+ * @phpstan-type Post array{slug:string, title:string, date:string, summary:string, tags:list<string>, body:list<string>, sells:string, products:list<string>, nl:array{title:string, summary:string}, picture?:array{moving:string, still:string, alt:string}}
  */
 final class Posts
 {
@@ -97,7 +97,25 @@ final class Posts
             'products' => $sells !== '' ? [$sells] : [],
             'sells' => $sells,
             'nl' => ['title' => (string) ($a->title_nl ?: $a->title), 'summary' => (string) ($a->summary_nl ?: $a->summary)],
-        ];
+        ] + self::picture($a);
+    }
+
+    /**
+     * The main picture of an sd-cms article (sd-cms 0.5.2+ has the columns). The host serves the files of published
+     * articles at /media/articles/<file> on this site's own address. Nothing when any of the three parts is missing.
+     *
+     * @return array{picture?: array{moving: string, still: string, alt: string}}
+     */
+    private static function picture(object $a): array
+    {
+        $part = fn (string $key): string => isset($a->{$key}) && is_string($a->{$key}) ? trim($a->{$key}) : '';
+        [$moving, $still, $alt] = [$part('image_path'), $part('image_still_path'), $part('image_alt')];
+
+        return $moving === '' || $still === '' || $alt === '' ? [] : ['picture' => [
+            'moving' => '/media/articles/'.rawurlencode(basename($moving)),
+            'still' => '/media/articles/'.rawurlencode(basename($still)),
+            'alt' => $alt,
+        ]];
     }
 
     /**

@@ -699,3 +699,7 @@ html:not(.js) .ns-services{display:none}
 footer a,footer p,footer small,main :where(p,li,td,th,h1,h2,h3,b,small,span,a,code,dt,dd,blockquote,label){overflow-wrap:anywhere}
 .tl2 .row b{max-width:calc(100% - var(--x) - 12px);white-space:normal;line-height:1.15}
 .tl2 .row:nth-last-child(-n+2) b{max-width:calc(var(--x) - 12px)}
+/* the main picture of an article: on its page (moving, still when the reader asked for less motion) and in the list */
+.art-pic{display:block;margin:28px 0 32px}
+.art-pic img,.post-pic{display:block;width:100%;height:auto;aspect-ratio:1200/630;border:1px solid var(--line);border-radius:8px}
+.post-pic{margin-bottom:8px}

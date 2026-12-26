@@ -5,13 +5,17 @@
 @section('description', $post['summary'])
 @section('canonical', 'https://scuttle.dev/news/'.$post['slug'])
 @section('ogtype', 'article')
+@isset($post['picture'])
+@section('ogimage', 'https://scuttle.dev'.$post['picture']['still'])
+@section('ogimagealt', $post['picture']['alt'])
+@endisset
 
 @section('head')
   <meta property="article:published_time" content="{{ $post['date'] }}" />
   <meta property="article:modified_time" content="{{ $post['date'] }}" />
   <meta property="article:author" content="https://scuttle.dev/company" />
   <link rel="alternate" type="application/atom+xml" title="Scuttle Development news" href="https://scuttle.dev/feed.xml" />
-  <script type="application/ld+json">{!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'Article', 'headline' => \Illuminate\Support\Str::limit($post['title'], 108, ''), 'description' => $post['summary'], 'datePublished' => $post['date'], 'dateModified' => $post['date'], 'mainEntityOfPage' => 'https://scuttle.dev/news/'.$post['slug'], 'image' => secure_asset('vendor/scuttle/og-image.png'), 'author' => ['@type' => 'Person', 'name' => 'Stanislav Plotnikov'], 'publisher' => ['@type' => 'Organization', 'name' => 'Scuttle Development', 'url' => 'https://scuttle.dev']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
+  <script type="application/ld+json">{!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'Article', 'headline' => \Illuminate\Support\Str::limit($post['title'], 108, ''), 'description' => $post['summary'], 'datePublished' => $post['date'], 'dateModified' => $post['date'], 'mainEntityOfPage' => 'https://scuttle.dev/news/'.$post['slug'], 'image' => isset($post['picture']) ? 'https://scuttle.dev'.$post['picture']['still'] : secure_asset('vendor/scuttle/og-image.png'), 'author' => ['@type' => 'Person', 'name' => 'Stanislav Plotnikov'], 'publisher' => ['@type' => 'Organization', 'name' => 'Scuttle Development', 'url' => 'https://scuttle.dev']], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
 @endsection
 
 @section('content')
@@ -20,6 +24,12 @@
   <h1 data-i="blp_h1">{{ $post['title'] }}</h1>
   <p class="lead" data-i="blp_lead">{{ $post['summary'] }}</p>
   <span data-i="blp_note" style="display:block"></span>
+  @isset($post['picture'])
+  <picture class="art-pic">
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ $post['picture']['still'] }}" />
+    <img src="{{ $post['picture']['moving'] }}" alt="{{ $post['picture']['alt'] }}" width="1200" height="630" fetchpriority="high" decoding="async" />
+  </picture>
+  @endisset
 
   @php($list = false)
   @foreach($post['body'] as $line)
