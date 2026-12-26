@@ -123,8 +123,8 @@ final class Dutch
             '/contact' => ['Contact: vertel me wat je draait', 'Neem contact op met Scuttle Development in Eindhoven: het formulier, info@scuttle.dev, telefoon, vCard en adres. Ik reageer binnen één werkdag.'],
             '/company' => ['Het bedrijf: één senior developer in Eindhoven', 'Scuttle Development: één senior developer en solution architect in Eindhoven, opgericht in 2024. Hoe ik werk, waar ik in geloof en hoe je met me werkt.'],
             '/health-plan/sample' => ['Zo ziet een Health Plan-rapport eruit', 'Zo is het Health Plan-rapport opgebouwd, als illustratie met een verzonnen systeem: samenvatting, versietabel, bevindingen, plan en wat niet is gedekt.'],
-            '/php-check' => ['Welke PHP-versie draai je? Een check van tien minuten', 'Welke PHP-versie draai je en tot wanneer krijgt die beveiligingsfixes? Een check van tien minuten met data van php.net en wat een Health Plan daarna doet.'],
-            '/nis2' => ['NIS2 en de Cyber Resilience Act: wat geldt voor jou', 'NIS2 geldt in Nederland sinds 15 augustus 2026, de meldplicht van de CRA sinds 11 september. Wie eronder valt en wat te doen: een technische gap-analyse.'],
+            '/php-check' => ['PHP end of life: tot wanneer krijgt jouw versie updates?', 'Welke PHP-versie draai je en tot wanneer krijgt die beveiligingsfixes? Een check van tien minuten met data van php.net en wat een Health Plan daarna doet.'],
+            '/nis2' => ['NIS2: voor wie geldt de Cyberbeveiligingswet?', 'NIS2 geldt in Nederland sinds 15 augustus 2026, de meldplicht van de CRA sinds 11 september. Wie eronder valt en wat te doen: een technische gap-analyse.'],
             '/privacy' => ['Privacyverklaring', 'Welke gegevens ik gebruik en waarom, welke verwerkers meekijken, dat deze site geen tracking- of analysecookies zet en hoe je je gegevens laat verwijderen.'],
             '/case-studies' => ['Casestudy\'s: werk zoals het ging', 'Casestudy\'s: een migratie terwijl het platform in gebruik bleef, een API voor AI-assistenten, een klein wake-wordmodel en een bedrijf op agents.'],
         ];

@@ -1,9 +1,9 @@
 @extends('scuttle::layout')
 @php
 $C = \Spdotdev\ScuttleDev\Catalog::class;
-$idx = sprintf('%02d', array_search($p['slug'], array_keys($C::all()), true) + 1);
 $nl = $C::nl($p) + [
-    'p_grp' => $C::GROUPS_NL[$p['group']].' · '.$idx,
+    'p_grp' => $C::GROUPS_NL[$p['group']].' · '.$p['name'],
+    'p_h1' => e($C::heading($p, true)),
     'p_ask' => 'Vraag naar '.$p['name'],
     'p_samp' => 'Zo ziet het rapport eruit',
     'p_phpc' => 'Check zelf je PHP-versie',
@@ -47,8 +47,8 @@ foreach ($related as $r) {
 <article class="prod">
   <header class="wrap ph">
     <div>
-      <span class="lbl dot" data-i="p_grp">{{ $C::GROUPS[$p['group']] }} · {{ $idx }}</span>
-      <h1 data-dec>{{ $p['name'] }}</h1>
+      <span class="lbl dot" data-i="p_grp">{{ $C::GROUPS[$p['group']] }} · {{ $p['name'] }}</span>
+      <h1 data-dec data-i="p_h1">{{ $C::heading($p) }}</h1>
       <p class="lead" data-i="p_lead">{{ $p['lead'] }}</p>
       <p class="price"><b data-i="p_price">{{ $p['price'] }}.</b> <span data-i="p_pn">{{ $p['price_note'] }}</span></p>
       <div class="cta">

@@ -315,7 +315,7 @@ class SiteTest extends TestCase
         $this->assertStringContainsString('I am not a lawyer', $nis);
 
         $nl = (string) $this->get('http://scuttle.dev/nl/php-check')->assertOk()->getContent();
-        $this->assertStringContainsString('Welke PHP-versie draait je systeem', $nl);
+        $this->assertStringContainsString('tot wanneer krijgt jouw versie updates', $nl);
         $this->assertStringContainsString('<code>composer audit</code>', $nl);
     }
 
@@ -1083,5 +1083,19 @@ class SiteTest extends TestCase
         $product = (string) $this->get('http://scuttle.dev/services/modernization')->getContent();
         $this->assertStringContainsString('/contact?about=Modernization" data-sda-event="Contact button click"><span data-i="p_ask">Ask about Modernization</span>', $product);
         $this->assertStringContainsString('<option value="Modernization" selected>', (string) $this->get('http://scuttle.dev/contact?about=Modernization')->getContent());
+    }
+
+    public function test_service_pages_carry_the_search_heading_and_keep_the_service_name_above_it(): void
+    {
+        foreach (Catalog::all() as $slug => $p) {
+            $path = (string) parse_url(Catalog::canonical($p), PHP_URL_PATH);
+            foreach (['' => false, '/nl' => true] as $prefix => $dutch) {
+                $html = html_entity_decode((string) $this->get('http://scuttle.dev'.$prefix.$path)->assertOk()->getContent(), ENT_QUOTES | ENT_HTML5);
+                $this->assertMatchesRegularExpression('#<h1[^>]*>'.preg_quote(Catalog::heading($p, $dutch), '#').'</h1>#', $html, $prefix.$path);
+                $this->assertMatchesRegularExpression('#data-i="p_grp">[^<]* · '.preg_quote($p['name'], '#').'</span>#', $html, $prefix.$path);
+            }
+        }
+        $this->assertSame([], array_diff_key(Catalog::HEADINGS, Catalog::all()));
+        $this->assertSame(array_keys(Catalog::HEADINGS), array_keys(Catalog::HEADINGS_NL));
     }
 }

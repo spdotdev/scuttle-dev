@@ -1,6 +1,6 @@
 @extends('scuttle::layout')
 
-@section('title', 'NIS2 and the Cyber Resilience Act: what applies to a Dutch company')
+@section('title', 'NIS2 in the Netherlands: who it applies to, and the CRA')
 @section('crumb', 'NIS2 and CRA')
 @section('description', 'NIS2 applies in the Netherlands since 15 August 2026, the CRA reporting duty since 11 September. Who is in scope and what to do: a technical gap analysis.')
 @section('canonical', 'https://scuttle.dev/nis2')
@@ -9,7 +9,7 @@
 $C = \Spdotdev\ScuttleDev\Catalog::class;
 $nl = [
     'nx_l' => 'NIS2 en CRA',
-    'nx_h' => 'NIS2 en de Cyber Resilience Act: wat geldt er voor een Nederlands bedrijf',
+    'nx_h' => 'NIS2 en de Cyberbeveiligingswet: voor wie?',
     'nx_lead' => 'De Cyberbeveiligingswet, de Nederlandse NIS2-wet, geldt sinds 15 augustus 2026. De meldplicht van de Cyber Resilience Act geldt sinds 11 september 2026. Wie valt eronder, wat moet er gebeuren en waar ik bij help.',
     'nx_note' => 'Ik ben geen jurist. Dit is een technische lezing van wat de officiële pagina\'s zeggen, met de bronnen onderaan. Gebruik voor een definitief antwoord over je eigen organisatie de zelftest van het NCSC.',
     'nx_1_h' => 'Wie valt eronder',
@@ -41,7 +41,7 @@ $nl = [
 @section('content')
 <article class="wrap page">
   <span class="lbl dot" data-i="nx_l">NIS2 and CRA</span>
-  <h1 data-i="nx_h">NIS2 and the Cyber Resilience Act: what applies to a Dutch company</h1>
+  <h1 data-i="nx_h">NIS2 in the Netherlands: who does it apply to?</h1>
   <p class="lead" data-i="nx_lead">The Cyberbeveiligingswet, the Dutch NIS2 law, has applied since 15 August 2026. The reporting duty of the Cyber Resilience Act has applied since 11 September 2026. Who is in scope, what must happen, and where I help.</p>
   <div class="callout" role="note"><p data-i="nx_note">I am not a lawyer. This is a technical reading of what the official pages say, with the sources at the bottom. For a definite answer about your own organisation, use the NCSC self-check.</p></div>
 

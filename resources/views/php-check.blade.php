@@ -1,6 +1,6 @@
 @extends('scuttle::layout')
 
-@section('title', 'Which PHP version are you running? A ten-minute check')
+@section('title', 'PHP end of life: until when is your version supported?')
 @section('crumb', 'PHP version check')
 @section('description', 'Which PHP version do you run, and until when does it get security fixes? A ten-minute check with dates from php.net, and what a Health Plan does next.')
 @section('canonical', 'https://scuttle.dev/php-check')
@@ -17,7 +17,7 @@ $list = fn (string $or): string => count($rest) > 1 ? implode(', ', array_slice(
 $soon = now('Europe/Amsterdam')->diffInDays($firstEnd) < 180;
 $nl = [
     'pc_l' => 'PHP-versiecheck',
-    'pc_h' => 'Welke PHP-versie draait je systeem, en tot wanneer krijgt die beveiligingsupdates?',
+    'pc_h' => 'PHP end of life: tot wanneer krijgt jouw versie updates?',
     'pc_lead' => 'Een check van tien minuten die je zelf kunt doen, met de data van php.net. Maakt het antwoord je ongerust, dan zet een Health Plan het om in een plan: twee dagen, alleen lezen, EUR 1.440 excl. btw, vaste prijs.',
     'pc_b1' => 'Plan een gesprek over een Health Plan',
     'pc_b2' => 'Zo ziet het rapport eruit',
@@ -56,7 +56,7 @@ foreach (array_values($rows) as $i => $d) {
 @section('content')
 <article class="wrap page">
   <span class="lbl dot" data-i="pc_l">PHP version check</span>
-  <h1 data-i="pc_h">Which PHP version is your system running, and until when does it get security fixes?</h1>
+  <h1 data-i="pc_h">PHP end of life: until when is your version supported?</h1>
   <p class="lead" data-i="pc_lead">A ten-minute check you can run yourself, with the dates from php.net. If the answer worries you, a Health Plan turns it into a plan: two days, read-only, EUR 1,440 excl. VAT, fixed.</p>
   <div class="cta" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
     <a class="btn" href="{{ config('scuttle-dev.booking_url') }}" data-i="pc_b1" data-sda-event="Contact button click">Book a call about a Health Plan</a>

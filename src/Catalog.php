@@ -21,36 +21,68 @@ final class Catalog
 
     /** Search titles: the service and what it is, so the result says more than the name (council round 2, 2026-10-30). */
     public const SEO_TITLES = [
-        'ai-integration' => 'AI Agents and Skills: agents, MCP servers and RAG',
-        'integrations' => 'System Integration for bookings, payments, ERP and mail',
-        'full-stack-build' => 'Full-stack Build: a web application end to end',
-        'modernization' => 'PHP upgrade and Laravel modernization, in steps',
-        'android-app' => 'Mobile App: Android in Kotlin and Jetpack Compose',
-        'security-assessment' => 'Security Scan: fixed-price vulnerability scan',
-        'architecture-review' => 'Architecture Plan: options and a recommendation',
-        'hardening' => 'Hardening and Secure Pipeline for your servers',
-        'maintenance-plan' => 'Maintenance Plan: patches and monitoring monthly',
-        'compliance' => 'Compliance Alignment: NIS2, GDPR and DORA',
+        'ai-integration' => 'AI agent development, with MCP servers and RAG',
+        'integrations' => 'API integration for bookings, payments and ERP',
+        'full-stack-build' => 'Custom software and web applications, end to end',
+        'modernization' => 'PHP and Laravel upgrade, done in steps',
+        'android-app' => 'Android app development in Kotlin',
+        'security-assessment' => 'Website security scan with a report, fixed price',
+        'architecture-review' => 'Software architecture review with a recommendation',
+        'hardening' => 'Server hardening and a secure release pipeline',
+        'maintenance-plan' => 'Web application maintenance, per month',
+        'compliance' => 'NIS2 gap analysis, also for GDPR and DORA',
         'handover-pack' => 'Handover Pack: runbook, architecture, decisions',
-        'health-plan' => 'Health Plan: two-day assessment, fixed price',
-        'automation-scan' => 'Automation Scan: where automation saves hours',
+        'health-plan' => 'Software audit in two days, fixed price',
+        'automation-scan' => 'Business process automation: where it saves hours',
     ];
 
     /** @var array<string, string> */
     public const SEO_TITLES_NL = [
-        'ai-integration' => 'AI Agents and Skills: agents, MCP-servers en RAG',
-        'integrations' => 'System Integration: systemen die betrouwbaar praten',
-        'full-stack-build' => 'Full-stack Build: een webapplicatie van begin tot eind',
+        'ai-integration' => 'AI-agent laten bouwen voor je bedrijf',
+        'integrations' => 'API-koppeling laten maken: webshop, ERP, betalingen',
+        'full-stack-build' => 'Maatwerk software laten maken in Eindhoven',
         'modernization' => 'PHP-upgrade laten uitvoeren, Laravel en hosting erbij',
-        'android-app' => 'Mobile App: Android in Kotlin en Jetpack Compose',
-        'security-assessment' => 'Security Scan: kwetsbaarhedenscan voor een vaste prijs',
-        'architecture-review' => 'Architecture Plan: opties en een advies',
-        'hardening' => 'Hardening and Secure Pipeline voor je servers',
-        'maintenance-plan' => 'Maintenance Plan: patches en monitoring per maand',
-        'compliance' => 'Compliance Alignment: NIS2, AVG en DORA',
+        'android-app' => 'App laten maken voor Android, in Kotlin',
+        'security-assessment' => 'Website security scan met rapport, vaste prijs',
+        'architecture-review' => 'Softwarearchitectuur laten beoordelen, met advies',
+        'hardening' => 'Server hardening en een veilige releasepipeline',
+        'maintenance-plan' => 'Onderhoud en beheer van je webapplicatie, per maand',
+        'compliance' => 'NIS2 gap-analyse, ook voor AVG en DORA',
         'handover-pack' => 'Handover Pack: runbook, architectuur, besluiten',
-        'health-plan' => 'Health Plan: beoordeling in twee dagen, vaste prijs',
-        'automation-scan' => 'Automation Scan: waar automatisering uren bespaart',
+        'health-plan' => 'Software-audit in twee dagen, vaste prijs',
+        'automation-scan' => 'Bedrijfsprocessen automatiseren: waar het uren bespaart',
+    ];
+
+    /** Page headings and link texts in the words customers search with (Google suggestions, 2026-12-26). The service keeps its own name in the menu, on the pricing page and in the small line above the heading. */
+    public const HEADINGS = [
+        'integrations' => 'API integration between your systems',
+        'full-stack-build' => 'Custom software, built end to end',
+        'android-app' => 'Android app development',
+        'ai-integration' => 'AI agent development for your business',
+        'modernization' => 'PHP and Laravel upgrade, in steps',
+        'maintenance-plan' => 'Web application maintenance, per month',
+        'security-assessment' => 'Website security scan with a written report',
+        'health-plan' => 'Software audit in two days',
+        'automation-scan' => 'Business process automation: where it saves hours',
+        'compliance' => 'NIS2 gap analysis and the fixes after it',
+        'hardening' => 'Server hardening and a secure pipeline',
+        'architecture-review' => 'Software architecture review',
+    ];
+
+    /** @var array<string, string> */
+    public const HEADINGS_NL = [
+        'integrations' => 'API-koppeling laten maken',
+        'full-stack-build' => 'Maatwerk software laten maken',
+        'android-app' => 'App laten maken voor Android',
+        'ai-integration' => 'AI-agent laten bouwen voor je bedrijf',
+        'modernization' => 'PHP en Laravel upgraden, in stappen',
+        'maintenance-plan' => 'Onderhoud en beheer van je webapplicatie',
+        'security-assessment' => 'Website security scan met rapport',
+        'health-plan' => 'Software-audit in twee dagen',
+        'automation-scan' => 'Bedrijfsprocessen automatiseren, te beginnen bij de meeste uren',
+        'compliance' => 'NIS2 gap-analyse en de maatregelen erna',
+        'hardening' => 'Server hardening en een veilige pipeline',
+        'architecture-review' => 'Softwarearchitectuur laten beoordelen',
     ];
 
     /** @var array<string, string> group key => label */
@@ -127,7 +159,7 @@ final class Catalog
                 'sub' => 'ai',
                 'name' => 'AI Agents and Skills',
                 'short' => 'Agents, custom skills, MCP servers, RAG over your data. One use case to production.',
-                'lead' => 'One workflow where AI saves measurable time, in production: an agent with skills, MCP tools, RAG and browser automation. The value is safely connecting the model to your knowledge. I run my business on this.',
+                'lead' => 'I build one AI agent for one workflow where it saves measurable time, and connect it safely to your own data and tools. I run my business on this.',
                 'price' => 'Quoted per use case at '.self::HOURLY,
                 'price_note' => 'Model costs are yours and capped. An evaluation set decides whether it ships.',
                 'features' => [
@@ -148,7 +180,7 @@ final class Catalog
                 'illus' => 'agent',
                 'cta' => ['Which task would you hand to an agent first?', 'Tell me where the hours go today and what a good answer looks like. I reply within one working day with the use case I would start with, free.'],
                 'nl' => [
-                    'lead' => 'Eén workflow waar AI meetbaar tijd bespaart, in productie: een agent met skills, MCP-tools, RAG en browserautomatisering. De waarde zit in het veilig verbinden van het model met je kennis. Ik draai mijn bedrijf hierop.',
+                    'lead' => 'Ik bouw één AI-agent voor één workflow waar die meetbaar tijd bespaart, en verbind die veilig met je eigen data en tools. Ik draai mijn bedrijf hierop.',
                     'short' => 'Agents, eigen skills, MCP-servers, RAG over je data. Eén use case naar productie.',
                     'price' => 'Op offerte per use case, EUR 90 per uur excl. btw',
                     'price_note' => 'Modelkosten zijn voor jou en begrensd. Een evaluatieset bepaalt of het live gaat.',
@@ -178,7 +210,7 @@ final class Catalog
                 'sub' => 'ai',
                 'name' => 'System Integration',
                 'short' => 'Systems that talk to each other reliably: bookings, payments, ERP, mail.',
-                'lead' => 'Connecting the systems you already run: booking systems, payment providers, ERP, mail platforms, scanners and partner APIs. Built to survive retries, outages and the other side changing its mind.',
+                'lead' => 'I connect the systems you already use, for example a web shop with your bookkeeping, or a booking system with your ERP. The connection is built to survive retries, outages and changes on the other side.',
                 'price' => 'Quoted per integration at '.self::HOURLY,
                 'price_note' => 'A spike of a few hours against the real API comes first when the documentation is thin.',
                 'features' => [
@@ -199,7 +231,7 @@ final class Catalog
                 'illus' => 'integrations',
                 'cta' => ['Which two systems should talk?', 'Name them and the direction of the data. I reply within one working day with how I would connect them and what to watch, free.'],
                 'nl' => [
-                    'lead' => 'De systemen koppelen die je al gebruikt: boekingssystemen, betaalproviders, ERP, mailplatforms, scanners en partner-API\'s. Gebouwd om retries, storingen en een andere kant die van gedachten verandert te overleven.',
+                    'lead' => 'Ik koppel de systemen die je al gebruikt, bijvoorbeeld een webshop met je boekhouding of een boekingssysteem met je ERP. De koppeling blijft werken als er iets hapert of als de andere kant verandert.',
                     'short' => 'Systemen die betrouwbaar met elkaar praten: boekingen, betalingen, ERP, mail.',
                     'price' => 'Op offerte per koppeling, EUR 90 per uur excl. btw',
                     'price_note' => 'Bij dunne documentatie gaat eerst een spike van een paar uur tegen de echte API vooraf.',
@@ -229,7 +261,7 @@ final class Catalog
                 'sub' => 'general',
                 'name' => 'Full-stack Build',
                 'short' => 'Design, architecture, backend, front end, API, hosting: a new application built end to end.',
-                'lead' => 'A new web application built end to end by one person: the design of the screens, the architecture, the backend, the front end, the API, the hosting and the release process. For an idea, a spreadsheet process or a product that has outgrown its first version.',
+                'lead' => 'A new web application built by one person, from the design of the screens to the hosting and the releases. For an idea, a process that lives in spreadsheets, or a product that has outgrown its first version.',
                 'price' => 'Quoted per milestone at '.self::HOURLY,
                 'price_note' => 'A first working version is a milestone of its own, so you see it running before the rest is planned.',
                 'features' => [
@@ -250,7 +282,7 @@ final class Catalog
                 'illus' => 'build',
                 'cta' => ['What should the first version do?', 'Describe the one thing it must do on day one. I reply within one working day with what milestone one would contain and roughly cost, free.'],
                 'nl' => [
-                    'lead' => 'Een nieuwe webapplicatie van begin tot eind gebouwd door één persoon: het ontwerp van de schermen, de architectuur, de backend, de front end, de API, de hosting en het releaseproces. Voor een idee, een spreadsheetproces of een product dat zijn eerste versie ontgroeid is.',
+                    'lead' => 'Een nieuwe webapplicatie, gebouwd door één persoon: van het ontwerp van de schermen tot de hosting en de releases. Voor een idee, een proces in spreadsheets of een product dat zijn eerste versie ontgroeid is.',
                     'short' => 'Ontwerp, architectuur, backend, front end, API, hosting: een nieuwe applicatie van begin tot eind gebouwd.',
                     'price' => 'Op offerte per mijlpaal, EUR 90 per uur excl. btw',
                     'price_note' => 'Een eerste werkende versie is een eigen mijlpaal, zodat je het ziet draaien voordat de rest gepland wordt.',
@@ -280,7 +312,7 @@ final class Catalog
                 'sub' => 'general',
                 'name' => 'Modernization',
                 'short' => 'PHP, framework, database, web server and hosting brought up to date, while the system keeps running.',
-                'lead' => 'Everything under your application brought up to date and made future-proof: the PHP version, the framework, the database, the web server, the way it is hosted and the way it is released. Done in steps, with the system in use the whole time, so nothing stops and every step can be undone.',
+                'lead' => 'I bring your PHP version, the framework, the database and the hosting up to date. Step by step, while the system stays in use, and every step can be undone.',
                 'price' => 'Quoted per step at '.self::HOURLY,
                 'price_note' => 'Each step gets its own scope and price before it starts. You can stop after any step.',
                 'features' => [
@@ -301,7 +333,7 @@ final class Catalog
                 'illus' => 'migration',
                 'cta' => ['Which layer is the oldest in your stack?', 'Tell me the PHP version, the framework and where it is hosted. I reply within one working day with the first step I would take, free.'],
                 'nl' => [
-                    'lead' => 'Alles onder je applicatie bijgewerkt en toekomstbestendig gemaakt: de PHP-versie, het framework, de database, de webserver, de manier van hosten en de manier van releasen. In stappen, terwijl het systeem de hele tijd in gebruik blijft, zodat niets stilvalt en elke stap teruggedraaid kan worden.',
+                    'lead' => 'Ik breng je PHP-versie, het framework, de database en de hosting bij de tijd. Stap voor stap, terwijl het systeem in gebruik blijft, en elke stap kan worden teruggedraaid.',
                     'short' => 'PHP, framework, database, webserver en hosting bijgewerkt, terwijl het systeem blijft draaien.',
                     'price' => 'Op offerte per stap, EUR 90 per uur excl. btw',
                     'price_note' => 'Elke stap krijgt een eigen scope en prijs voordat hij begint. Je kunt na elke stap stoppen.',
@@ -331,7 +363,7 @@ final class Catalog
                 'sub' => 'general',
                 'name' => 'Mobile App',
                 'short' => 'Android now, iOS on request: Kotlin and Jetpack Compose on your API or a new Laravel backend.',
-                'lead' => 'A native Android app in Kotlin with Jetpack Compose, on top of the API you have or a new Laravel backend built alongside it. For field staff, scanners, internal tools and products that need to work with a bad connection.',
+                'lead' => 'I build native Android apps in Kotlin, on top of the API you have or with a new Laravel backend beside it. For field staff, scanners and internal tools that have to work with a bad connection.',
                 'price' => 'Quoted per milestone at '.self::HOURLY,
                 'price_note' => 'Internal distribution or Play Store, your choice; store accounts stay in your name.',
                 'features' => [
@@ -352,7 +384,7 @@ final class Catalog
                 'illus' => 'phone',
                 'cta' => ['Who would use the app, and where?', 'Tell me the job it must do on the floor or in the field. I reply within one working day with the first screen I would build, free.'],
                 'nl' => [
-                    'lead' => 'Een native Android-app in Kotlin met Jetpack Compose, bovenop de API die je hebt of een nieuwe Laravel-backend die ernaast gebouwd wordt. Voor buitendienst, scanners, interne tools en producten die met een slechte verbinding moeten werken.',
+                    'lead' => 'Ik bouw Android-apps in Kotlin, bovenop de API die je al hebt of met een nieuwe Laravel-backend ernaast. Voor buitendienst, scanners en interne tools die ook met een slechte verbinding moeten werken.',
                     'short' => 'Android nu, iOS op aanvraag: Kotlin en Jetpack Compose op je API of een nieuwe Laravel-backend.',
                     'price' => 'Op offerte per mijlpaal, EUR 90 per uur excl. btw',
                     'price_note' => 'Interne distributie of Play Store, jouw keuze; de storeaccounts blijven op jouw naam.',
@@ -382,7 +414,7 @@ final class Catalog
                 'step' => 'research',
                 'name' => 'Health Plan',
                 'short' => 'Two days: health, security and architecture in one report, with a step-by-step plan.',
-                'lead' => 'A two-day assessment of your application, its security and the way it is run. You get a written report on what is risky, which parts are out of support (the legacy check), how the architecture holds up, and a step-by-step plan that does not stop the business. Want to know where automation saves hours? That is the Automation Scan.',
+                'lead' => 'I read your application, its security and the way it runs. You get a written report on the risks, the parts without support, and a plan in steps. The name of this service is Health Plan.',
                 'price' => 'Fixed price, EUR 1,440 excl. VAT (16 hours)',
                 'price_note' => 'Two days of review, 16 hours × EUR 90. A free intro call comes first.',
                 'features' => [
@@ -404,7 +436,7 @@ final class Catalog
                 'illus' => 'report',
                 'cta' => ['Not sure where to start? Start here.', 'Sixteen hours, read-only, a plan you can hold me to. Tell me what you run and I check that the Health Plan fits before anything is booked.'],
                 'nl' => [
-                    'lead' => 'Een beoordeling in twee dagen van je applicatie, de beveiliging en de manier waarop die draait. Je krijgt een schriftelijk rapport over wat risicovol is, welke onderdelen buiten support zijn (de legacy-check), hoe de architectuur het houdt, en een plan in stappen dat het bedrijf niet stilzet. Wil je weten waar automatisering uren bespaart? Dat is de Automation Scan.',
+                    'lead' => 'Ik lees je applicatie, de beveiliging en de manier waarop die draait. Je krijgt een rapport over de risico\'s, de onderdelen zonder support en een plan in stappen. Deze dienst heet Health Plan.',
                     'short' => 'Twee dagen: gezondheid, beveiliging en architectuur in één rapport, met een plan in stappen.',
                     'price' => 'Vaste prijs, EUR 1.440 excl. btw (16 uur)',
                     'price_note' => 'Twee dagen review, 16 uur × EUR 90. Een gratis introgesprek gaat vooraf.',
@@ -434,7 +466,7 @@ final class Catalog
                 'step' => 'research',
                 'name' => 'Automation Scan',
                 'short' => 'Sixteen hours on one system: where automation saves the most hours, with a written report.',
-                'lead' => 'A fixed-price scan of one system that finds where automation saves the most hours. You get a written report with each candidate rated on hours saved, effort and risk, and a step-by-step plan for the first builds.',
+                'lead' => 'I look at one system and find where automation saves the most hours. You get a report with each option rated on hours saved, effort and risk, and a plan for the first ones.',
                 'price' => 'Fixed price, EUR 1,440 excl. VAT (16 hours)',
                 'price_note' => 'Two days, 16 hours × EUR 90. A free intro call comes first.',
                 'features' => [
@@ -455,7 +487,7 @@ final class Catalog
                 'illus' => 'agent',
                 'cta' => ['Which job do you wish nobody did by hand any more?', 'Name the system and the task. I reply within one working day with whether a scan fits, free.'],
                 'nl' => [
-                    'lead' => 'Een scan voor een vaste prijs van één systeem die laat zien waar automatisering de meeste uren bespaart. Je krijgt een schriftelijk rapport met elke kandidaat beoordeeld op bespaarde uren, inspanning en risico, en een plan in stappen voor de eerste bouwwerken.',
+                    'lead' => 'Ik bekijk één systeem en zoek waar automatisering de meeste uren bespaart. Je krijgt een rapport met elke mogelijkheid beoordeeld op uren, moeite en risico, en een plan voor de eerste.',
                     'short' => 'Zestien uur op één systeem: waar automatisering de meeste uren bespaart, met een schriftelijk rapport.',
                     'price' => 'Vaste prijs, EUR 1.440 excl. btw (16 uur)',
                     'price_note' => 'Twee dagen, 16 uur × EUR 90. Een gratis introgesprek gaat vooraf.',
@@ -484,7 +516,7 @@ final class Catalog
                 'step' => 'review',
                 'name' => 'Security Scan',
                 'short' => 'A fixed-price vulnerability scan of your web application and server, with a written report.',
-                'lead' => 'A fixed-price vulnerability scan of a web application, API or server environment you own: 16 hours of testing and a written report with findings ranked by severity, each with fix advice. A deeper penetration test, or a retest once your fixes are in, is quoted separately.',
+                'lead' => 'I test a web application, API or server that you own for 16 hours. You get a written report with the findings by severity and how to fix each one. A deeper penetration test is quoted separately.',
                 'price' => 'Fixed price, EUR 1,440 excl. VAT (16 hours); a full pentest is quoted per phase at '.self::HOURLY,
                 'price_note' => '16 hours × EUR 90. Scope, test window and written authorization are agreed before anything is tested.',
                 'features' => [
@@ -505,7 +537,7 @@ final class Catalog
                 'illus' => 'shield',
                 'cta' => ['What would hurt most if it leaked?', 'Tell me what the system holds and who can reach it. I reply within one working day with the scope I would test first, free, and nothing is tested without written authorization.'],
                 'nl' => [
-                    'lead' => 'Een kwetsbaarhedenscan voor een vaste prijs van een webapplicatie, API of serveromgeving die van jou is: 16 uur testen en een schriftelijk rapport met bevindingen gerangschikt op ernst, elk met hersteladvies. Een diepere penetratietest, of een hertest als de fixes erin zitten, wordt apart geoffreerd.',
+                    'lead' => 'Ik test 16 uur lang een webapplicatie, API of server die van jou is. Je krijgt een rapport met de bevindingen op volgorde van ernst en hoe je elk punt oplost. Een diepere pentest wordt apart geoffreerd.',
                     'short' => 'Een kwetsbaarhedenscan voor een vaste prijs van je webapplicatie en server, met een schriftelijk rapport.',
                     'price' => 'Vaste prijs, EUR 1.440 excl. btw (16 uur); een volledige pentest op offerte per fase, EUR 90 per uur excl. btw',
                     'price_note' => '16 uur × EUR 90. Scope, testvenster en schriftelijke toestemming zijn afgesproken voordat er iets getest wordt.',
@@ -634,7 +666,7 @@ final class Catalog
                 'step' => 'ongoing',
                 'name' => 'Maintenance Plan',
                 'short' => 'A monthly hours block: patches, monitoring, small changes, a report.',
-                'lead' => 'For a system you want kept running by the person who knows it. A monthly block of hours for security patches, monitoring, backups, small changes and the questions in between, with a short report every month.',
+                'lead' => 'Security patches, monitoring, backups and small changes for a system that has to keep running. A fixed block of hours every month, with a short report.',
                 'price' => 'From EUR 720 a month excl. VAT (8 hours)',
                 'price_note' => 'Four sizes at EUR 90 an hour: 8 hours EUR 720, Plus 12 hours EUR 1,080, Pro 16 hours EUR 1,440, Max 24 hours EUR 2,160 a month. Unused hours are reported, not hidden.',
                 'features' => [
@@ -655,7 +687,7 @@ final class Catalog
                 'illus' => 'retainer',
                 'cta' => ['Who keeps it running after the developer leaves?', 'Tell me what it is and how often it changes. I reply within one working day with the block size I would start with, free.'],
                 'nl' => [
-                    'lead' => 'Voor een systeem dat je wilt laten draaien door de persoon die het kent. Een maandelijks blok uren voor beveiligingspatches, monitoring, back-ups, kleine wijzigingen en de vragen ertussendoor, met elke maand een kort rapport.',
+                    'lead' => 'Beveiligingspatches, monitoring, back-ups en kleine wijzigingen voor een systeem dat moet blijven draaien. Een vast blok uren per maand, met elke maand een kort rapport.',
                     'short' => 'Een maandelijks urenblok: patches, monitoring, kleine wijzigingen, een rapport.',
                     'price' => 'Vanaf EUR 720 per maand excl. btw (8 uur)',
                     'price_note' => 'Vier maten à EUR 90 per uur: 8 uur EUR 720, Plus 12 uur EUR 1.080, Pro 16 uur EUR 1.440, Max 24 uur EUR 2.160 per maand. Ongebruikte uren worden gerapporteerd, niet verstopt.',
@@ -684,7 +716,7 @@ final class Catalog
                 'step' => 'ongoing',
                 'name' => 'Compliance Alignment',
                 'short' => 'NIS2, GDPR and DORA: gap analysis, remediation, evidence.',
-                'lead' => 'For a company that has to show its technical controls to a regulator, an auditor or a bigger customer. A gap analysis against NIS2, GDPR or DORA, a remediation plan, and the controls implemented with evidence you can hand over.',
+                'lead' => 'For a company that has to show its technical measures to a regulator, an auditor or a bigger customer. I compare them with NIS2, GDPR or DORA, write the plan, and put the measures in place with evidence.',
                 'price' => 'Quoted per regime at '.self::HOURLY,
                 'price_note' => 'The gap analysis is a fixed number of days; remediation is quoted per item from its findings.',
                 'features' => [
@@ -705,7 +737,7 @@ final class Catalog
                 'illus' => 'checklist',
                 'cta' => ['Who is asking for the evidence, and by when?', 'Name the regime and the deadline. I reply within one working day with what the gap analysis would cover, free.'],
                 'nl' => [
-                    'lead' => 'Voor een bedrijf dat zijn technische maatregelen moet aantonen aan een toezichthouder, een auditor of een grotere klant. Een gap-analyse tegen NIS2, AVG of DORA, een herstelplan, en de maatregelen ingevoerd met bewijs dat je kunt overhandigen.',
+                    'lead' => 'Voor een bedrijf dat zijn technische maatregelen moet aantonen aan een toezichthouder, een auditor of een grotere klant. Ik leg ze naast NIS2, AVG of DORA, schrijf het plan en voer de maatregelen in, met bewijs.',
                     'short' => 'NIS2, AVG en DORA: gap-analyse, herstel, bewijs.',
                     'price' => 'Op offerte per regime, EUR 90 per uur excl. btw',
                     'price_note' => 'De gap-analyse is een vast aantal dagen; herstel wordt per punt geoffreerd op basis van de bevindingen.',
@@ -888,6 +920,12 @@ final class Catalog
     public static function url(array $p): string
     {
         return isset($p['route']) ? route($p['route']) : route('scuttle.product', ['slug' => $p['slug']]);
+    }
+
+    /** @param  array<string, mixed>  $p */
+    public static function heading(array $p, bool $nl = false): string
+    {
+        return ($nl ? self::HEADINGS_NL : self::HEADINGS)[$p['slug']] ?? $p['name'];
     }
 
     /**
