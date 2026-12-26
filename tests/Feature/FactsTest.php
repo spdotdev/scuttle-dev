@@ -38,4 +38,19 @@ class FactsTest extends TestCase
         $workflow = (string) file_get_contents(__DIR__.'/../../.github/workflows/live-links.yml');
         $this->assertStringContainsString('scripts/check-php-facts.py', $workflow);
     }
+
+    public function test_an_ended_php_series_leaves_the_version_check_by_itself(): void
+    {
+        $this->travelTo('2026-12-31 12:00:00');
+        $this->assertStringContainsString('<td>8.2</td>', (string) $this->get('http://scuttle.dev/php-check')->getContent());
+
+        $this->travelTo('2027-01-01 00:30:00');
+        $en = (string) $this->get('http://scuttle.dev/php-check')->assertOk()->getContent();
+        $this->assertStringNotContainsString('<td>8.2</td>', $en);
+        $this->assertStringContainsString('Older than 8.3: no security fixes any more.', $en);
+        $this->assertStringContainsString('8.4, 8.5 or 8.6: supported.', $en);
+        $nl = (string) $this->get('http://scuttle.dev/nl/php-check')->assertOk()->getContent();
+        $this->assertStringContainsString('8.3: beveiligingsupdates tot en met 31 december 2027.', $nl);
+        $this->assertStringContainsString('8.4, 8.5 of 8.6: ondersteund.', $nl);
+    }
 }

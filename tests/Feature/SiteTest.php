@@ -291,12 +291,14 @@ class SiteTest extends TestCase
 
     public function test_landing_pages_carry_sourced_facts_and_say_what_is_illustrative(): void
     {
+        // php.net/supported-versions.php read on 2026-12-26 (Facts::PHP_SUPPORT).
+        $this->travelTo('2026-12-26 12:00:00');
         $php = (string) $this->get('http://scuttle.dev/php-check')->assertOk()->getContent();
-        // The four rows of php.net/supported-versions.php read on 2026-10-30; update the page and this test when php.net changes.
-        foreach (['8.2', '8 Dec 2022', '31 Dec 2026', '8.3', '31 Dec 2027', '8.4', '31 Dec 2028', '8.5', '31 Dec 2029'] as $cell) {
+        foreach (['8.2', '8 Dec 2022', '31 Dec 2026', '8.3', '31 Dec 2027', '8.4', '31 Dec 2028', '8.5', '31 Dec 2029', '8.6', '19 Nov 2026', '31 Dec 2030'] as $cell) {
             $this->assertMatchesRegularExpression('#<td[^>]*>'.preg_quote($cell, '#').'</td>#', $php, $cell);
         }
         $this->assertStringContainsString('>8 dec 2022</td>', (string) $this->get('http://scuttle.dev/nl/php-check')->getContent());
+        $this->travelBack();
         $this->assertStringContainsString('href="https://www.php.net/supported-versions.php"', $php);
         $this->assertStringContainsString('EUR 1,440', $php);
         $this->assertStringContainsString('composer audit', $php);

@@ -6,26 +6,23 @@
 @section('canonical', 'https://scuttle.dev/php-check')
 
 @php
+use Spdotdev\ScuttleDev\Facts;
+// The table and the three answers follow the dates in Facts::PHP_SUPPORT: an ended series drops out by itself.
+$rows = Facts::supported();
+$series = array_map('strval', array_keys($rows));
+$first = $series[0];
+$firstEnd = $rows[$first][2];
+$rest = array_slice($series, 1);
+$list = fn (string $or): string => count($rest) > 1 ? implode(', ', array_slice($rest, 0, -1)).' '.$or.' '.end($rest) : ($rest[0] ?? $first);
+$soon = now('Europe/Amsterdam')->diffInDays($firstEnd) < 180;
 $nl = [
-    'pc_d00' => '8 dec 2022',
-    'pc_d01' => '31 dec 2024',
-    'pc_d02' => '31 dec 2026',
-    'pc_d10' => '23 nov 2023',
-    'pc_d11' => '31 dec 2025',
-    'pc_d12' => '31 dec 2027',
-    'pc_d20' => '21 nov 2024',
-    'pc_d21' => '31 dec 2026',
-    'pc_d22' => '31 dec 2028',
-    'pc_d30' => '20 nov 2025',
-    'pc_d31' => '31 dec 2027',
-    'pc_d32' => '31 dec 2029',
     'pc_l' => 'PHP-versiecheck',
     'pc_h' => 'Welke PHP-versie draait je systeem, en tot wanneer krijgt die beveiligingsupdates?',
     'pc_lead' => 'Een check van tien minuten die je zelf kunt doen, met de data van php.net. Maakt het antwoord je ongerust, dan zet een Health Plan het om in een plan: twee dagen, alleen lezen, EUR 1.440 excl. btw, vaste prijs.',
     'pc_b1' => 'Plan een gesprek over een Health Plan',
     'pc_b2' => 'Zo ziet het rapport eruit',
     'pc_t_h' => 'De versies die vandaag ondersteund worden',
-    'pc_t_p' => 'Bron: <a href="https://www.php.net/supported-versions.php" rel="noopener">php.net/supported-versions.php</a>, gelezen op 30 oktober 2026. Een versie die hier niet in staat, krijgt geen beveiligingsupdates meer.',
+    'pc_t_p' => 'Bron: <a href="https://www.php.net/supported-versions.php" rel="noopener">php.net/supported-versions.php</a>, gelezen op 26 december 2026. Een versie die hier niet in staat, krijgt geen beveiligingsupdates meer.',
     'pc_th0' => 'Versie', 'pc_th1' => 'Uitgebracht', 'pc_th2' => 'Actieve support tot', 'pc_th3' => 'Beveiligingsupdates tot',
     'pc_s_h' => 'Check de jouwe in tien minuten',
     'pc_s1' => 'Vraag het de server. Draai `php -v` op de opdrachtregel en kijk wat de website zelf gebruikt: de versie op een phpinfo-pagina kan afwijken van die op de opdrachtregel (php-fpm tegenover CLI). Haal zo\'n pagina daarna weer weg.',
@@ -35,9 +32,9 @@ $nl = [
     'pc_s5' => 'Zoek je framework op (Laravel, Symfony, Phalcon of wat je ook draait) op de eigen supportpagina en noteer tot wanneer jouw hoofdversie fixes krijgt.',
     'pc_s6' => 'Vraag wanneer een back-up voor het laatst is teruggezet, niet wanneer hij is gemaakt.',
     'pc_m_h' => 'Wat het antwoord betekent',
-    'pc_m1' => 'Ouder dan 8.2: geen beveiligingsupdates meer. Plan een upgrade, in stappen en met een terugweg per stap.',
-    'pc_m2' => '8.2: beveiligingsupdates tot 31 december 2026. Dat is de komende maanden, dus plan nu.',
-    'pc_m3' => '8.3, 8.4 of 8.5: ondersteund. Kijk dan naar de afhankelijkheden, want de zwakke plek is meestal een pakket en niet PHP zelf.',
+    'pc_m1' => "Ouder dan $first: geen beveiligingsupdates meer. Plan een upgrade, in stappen en met een terugweg per stap.",
+    'pc_m2' => "$first: beveiligingsupdates tot en met ".Facts::day($firstEnd, 'nl', true).'. '.($soon ? 'Dat is binnenkort, dus plan de upgrade nu.' : 'Plan de upgrade in dat jaar, niet in de laatste maand.'),
+    'pc_m3' => $list('of').': ondersteund. Kijk dan naar de afhankelijkheden, want de zwakke plek is meestal een pakket en niet PHP zelf.',
     'pc_p_h' => 'Van antwoord naar plan',
     'pc_p' => 'Een Health Plan legt runtime, database en framework naast hun officiële einddata, zoekt afhankelijkheden met bekende kwetsbaarheden, kijkt hoe geheimen worden beheerd en waar wijzigen riskant is, en eindigt in een schriftelijk plan in stappen met uren per punt. Twee dagen, alleen lezen, vaste prijs EUR 1.440 excl. btw (16 uur × EUR 90). Een gratis introgesprek gaat vooraf.',
     'pc_p_a' => 'Wat het dekt en wat het kost',
@@ -49,6 +46,11 @@ $nl = [
     'pc_c_p' => 'Vertel me welke versie je draait en wat er pijn doet. Ik reageer binnen één werkdag met een eerste mening, gratis.',
     'pc_c_b' => 'Plan een gesprek',
 ];
+foreach (array_values($rows) as $i => $d) {
+    foreach ($d as $j => $date) {
+        $nl["pc_d$i$j"] = Facts::day($date, 'nl');
+    }
+}
 @endphp
 
 @section('content')
@@ -66,14 +68,13 @@ $nl = [
     <table class="tbl">
       <thead><tr><th data-i="pc_th0">Version</th><th data-i="pc_th1">Released</th><th data-i="pc_th2">Active support until</th><th data-i="pc_th3">Security fixes until</th></tr></thead>
       <tbody>
-        <tr><td>8.2</td><td data-i="pc_d00">8 Dec 2022</td><td data-i="pc_d01">31 Dec 2024</td><td data-i="pc_d02">31 Dec 2026</td></tr>
-        <tr><td>8.3</td><td data-i="pc_d10">23 Nov 2023</td><td data-i="pc_d11">31 Dec 2025</td><td data-i="pc_d12">31 Dec 2027</td></tr>
-        <tr><td>8.4</td><td data-i="pc_d20">21 Nov 2024</td><td data-i="pc_d21">31 Dec 2026</td><td data-i="pc_d22">31 Dec 2028</td></tr>
-        <tr><td>8.5</td><td data-i="pc_d30">20 Nov 2025</td><td data-i="pc_d31">31 Dec 2027</td><td data-i="pc_d32">31 Dec 2029</td></tr>
+        @foreach($rows as $v => $d)
+        <tr><td>{{ $v }}</td>@foreach($d as $j => $date)<td data-i="pc_d{{ $loop->parent->index }}{{ $j }}">{{ Facts::day($date) }}</td>@endforeach</tr>
+        @endforeach
       </tbody>
     </table>
   </div>
-  <p data-i="pc_t_p">Source: <a href="https://www.php.net/supported-versions.php" rel="noopener">php.net/supported-versions.php</a>, read on 30 October 2026. A version that is not in this table no longer gets security fixes.</p>
+  <p data-i="pc_t_p">Source: <a href="https://www.php.net/supported-versions.php" rel="noopener">php.net/supported-versions.php</a>, read on 26 December 2026. A version that is not in this table no longer gets security fixes.</p>
 
   <h2 data-i="pc_s_h">Check yours in ten minutes</h2>
   <ol>
@@ -87,9 +88,9 @@ $nl = [
 
   <h2 data-i="pc_m_h">What the answer means</h2>
   <ul>
-    <li data-i="pc_m1">Older than 8.2: no security fixes any more. Plan an upgrade, in steps and with a way back for each step.</li>
-    <li data-i="pc_m2">8.2: security fixes until 31 December 2026. That is the coming months, so plan now.</li>
-    <li data-i="pc_m3">8.3, 8.4 or 8.5: supported. Then look at the dependencies, because the weak spot is usually a package and not PHP itself.</li>
+    <li data-i="pc_m1">Older than {{ $first }}: no security fixes any more. Plan an upgrade, in steps and with a way back for each step.</li>
+    <li data-i="pc_m2">{{ $first }}: security fixes up to and including {{ Facts::day($firstEnd, 'en', true) }}. {{ $soon ? 'That is soon, so plan the upgrade now.' : 'Plan the upgrade within that year, not in its last month.' }}</li>
+    <li data-i="pc_m3">{{ $list('or') }}: supported. Then look at the dependencies, because the weak spot is usually a package and not PHP itself.</li>
   </ul>
 
   <h2 data-i="pc_p_h">From the answer to a plan</h2>
